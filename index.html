@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gujju વ્યસન ખર્ચ કેલ્ક્યુલેટર</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; margin: 0; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .container { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); width: 100%; max-width: 450px; }
+        
+        .header { text-align: center; margin-bottom: 25px; }
+        .header h1 { color: #2d3436; margin: 0; font-size: 26px; border-bottom: 3px solid #ff7675; display: inline-block; padding-bottom: 5px; }
+        .header p { color: #636e72; font-size: 14px; margin-top: 8px; }
+
+        .input-group { background: #f9f9f9; padding: 15px; border-radius: 12px; margin-bottom: 12px; border: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        label { font-weight: bold; color: #2d3436; font-size: 16px; }
+        input { width: 80px; padding: 10px; border: 2px solid #dfe6e9; border-radius: 8px; text-align: center; font-size: 16px; transition: 0.3s; }
+        input:focus { border-color: #ff7675; outline: none; background: #fff5f5; }
+
+        .year-box { background: #dfe6e9; padding: 15px; border-radius: 12px; margin-bottom: 20px; text-align: center; }
+        .year-box label { display: block; margin-bottom: 10px; }
+        .year-box input { width: 90%; }
+
+        button { width: 100%; padding: 15px; background: #d63031; color: white; border: none; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px rgba(214, 48, 49, 0.3); }
+        button:hover { background: #b2bec3; color: #2d3436; transform: translateY(-2px); }
+
+        .result-table { width: 100%; margin-top: 25px; border-collapse: collapse; display: none; overflow: hidden; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #2d3436; color: white; }
+        .total-row { background: #fff5f5; font-weight: bold; color: #d63031; font-size: 18px; }
+
+        .quote-box { margin-top: 25px; padding: 20px; background: #fff9db; border-left: 5px solid #fcc419; border-radius: 8px; color: #856404; font-style: italic; text-align: center; font-size: 16px; line-height: 1.6; display: none; }
+        
+        .btn-whatsapp { background-color: #25D366; color: white; display: none; text-decoration: none; align-items: center; justify-content: center; margin-top: 15px; padding: 12px; border-radius: 10px; font-weight: bold; transition: 0.3s; }
+        .btn-whatsapp:hover { background-color: #128C7E; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Gujju વ્યસન ખર્ચ કેલ્ક્યુલેટર</h1>
+        <p>તમારા પૈસા અને તબિયતનો સાચો હિસાબ</p>
+    </div>
+
+    <div class="input-group">
+        <label>🍷 દારૂ (રોજનો ખર્ચ):</label>
+        <input type="number" id="alc_daily" value="0" placeholder="0">
+    </div>
+
+    <div class="input-group">
+        <label>🍂 ગુટખા (રોજનો ખર્ચ):</label>
+        <input type="number" id="gut_daily" value="0" placeholder="0">
+    </div>
+
+    <div class="input-group">
+        <label>🚬 સિગારેટ (રોજનો ખર્ચ):</label>
+        <input type="number" id="cig_daily" value="0" placeholder="0">
+    </div>
+
+    <div class="year-box">
+        <label>તમે કેટલા વર્ષથી આ વ્યસન કરો છો?</label>
+        <input type="number" id="years" value="1" min="1">
+    </div>
+
+    <button onclick="calculateAll()">હિસાબ કરો</button>
+
+    <table id="resultTable" class="result-table">
+        <thead>
+            <tr>
+                <th>વસ્તુ</th>
+                <th>વર્ષનો ખર્ચ</th>
+                <th>કુલ ખર્ચ</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+    <div id="quoteBox" class="quote-box">
+        "તમે વ્યસનને નથી પીતા, પણ વ્યસન તમને, <br>તમારા પરિવારને અને તમારી ખુશીઓને પી જાય છે. <br><b>સમય છે જાગવાનો!</b>"
+    </div>
+
+    <a href="#" id="waBtn" class="btn-whatsapp" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="22" style="margin-right: 10px;"> WhatsApp પર શેર કરો
+    </a>
+</div>
+
+<script>
+    function calculateAll() {
+        const alc = parseFloat(document.getElementById('alc_daily').value) || 0;
+        const gut = parseFloat(document.getElementById('gut_daily').value) || 0;
+        const cig = parseFloat(document.getElementById('cig_daily').value) || 0;
+        const years = parseFloat(document.getElementById('years').value) || 1;
+
+        if(alc === 0 && gut === 0 && cig === 0) {
+            alert("કૃપા કરીને રોજના ખર્ચમાં કોઈ આંકડો લખો.");
+            return;
+        }
+
+        const habits = [
+            { name: "દારૂ", daily: alc },
+            { name: "ગુટખા", daily: gut },
+            { name: "સિગારેટ", daily: cig }
+        ];
+
+        let tableHtml = "";
+        let grandTotal = 0;
+        let totalYearly = 0;
+
+        habits.forEach(h => {
+            if(h.daily > 0) {
+                let yearly = h.daily * 365;
+                let total = yearly * years;
+                grandTotal += total;
+                totalYearly += yearly;
+                tableHtml += `<tr><td>${h.name}</td><td>₹${yearly.toLocaleString('hi-IN')}</td><td>₹${total.toLocaleString('hi-IN')}</td></tr>`;
+            }
+        });
+
+        tableHtml += `<tr class="total-row"><td>કુલ (Total)</td><td>₹${totalYearly.toLocaleString('hi-IN')}</td><td>₹${grandTotal.toLocaleString('hi-IN')}</td></tr>`;
+
+        document.getElementById('tableBody').innerHTML = tableHtml;
+        document.getElementById('resultTable').style.display = 'table';
+        document.getElementById('quoteBox').style.display = 'block';
+
+        // WhatsApp Message formatting
+        const message = `*Gujju વ્યસન ખર્ચ રિપોર્ટ*%0A` +
+                        `--------------------------%0A` +
+                        `દારૂ: ₹${alc}/દિવસ%0A` +
+                        `ગુટખા: ₹${gut}/દિવસ%0A` +
+                        `સિગારેટ: ₹${cig}/દિવસ%0A` +
+                        `સમય: ${years} વર્ષ%0A` +
+                        `--------------------------%0A` +
+                        `*કુલ ખર્ચ: ₹${grandTotal.toLocaleString('hi-IN')}*%0A%0A` +
+                        `_"તમે વ્યસનને નથી પીતા, વ્યસન તમને પી જાય છે. આજે જ જાગો!"_`;
+        
+        const waLink = `https://api.whatsapp.com/send?text=${message}`;
+        const btn = document.getElementById('waBtn');
+        btn.href = waLink;
+        btn.style.display = 'flex';
+    }
+</script>
+
+</body>
+</html>
